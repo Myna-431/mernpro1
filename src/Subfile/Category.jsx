@@ -3,6 +3,7 @@ import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import axios from "axios"
 import "./Home.css"
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
 
 const priceByCategory = {
   bag: [799, 999, 1199, 1399, 1599, 1899],
@@ -28,8 +29,8 @@ const Category = () => {
 
   useEffect(() => {
     const url = categoryName
-      ? `http://localhost:5000/products/${categoryName}`
-      : "http://localhost:5000/handsubmit"
+      ? `${API_URL}/products/${categoryName}`
+      : `${API_URL}/handsubmit`
 
     const extraUrls = {
       bag: "https://dummyjson.com/products/category/womens-bags",

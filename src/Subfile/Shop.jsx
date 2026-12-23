@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom"
 import { TextField, Button, MenuItem } from "@mui/material"
 import axios from "axios"
 import "./Shop.css"
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
 
 const Shop = () => {
   const location = useLocation()
@@ -31,7 +32,7 @@ const Shop = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      await axios.post("http://localhost:5000/order", {
+      await axios.post(`${API_URL}/order`, {
         ...details,
         productname: product?.productname || "",
         price: String(totalPrice),

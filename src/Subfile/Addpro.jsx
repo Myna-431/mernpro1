@@ -2,6 +2,7 @@ import { TextField, Button, Snackbar, Alert } from '@mui/material';
 import './Addpro.css'
 import { useState } from 'react';
 import axios from 'axios';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const Addpro = () => {
   const [addpro, setaddpro] = useState({
     productname: sessionStorage.getItem("productname") || "",
@@ -25,7 +26,7 @@ const Addpro = () => {
 
   const hansub = async () => {
     try {
-      const res = await axios.post("http://localhost:5000/handsubmit", addpro)
+      const res = await axios.post(`${API_URL}/handsubmit`, addpro)
       if (res.data?.success) {
         setNotify({
           open: true,

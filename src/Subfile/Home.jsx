@@ -7,6 +7,7 @@ import WomanIcon from "@mui/icons-material/Woman"
 import ChildCareIcon from "@mui/icons-material/ChildCare"
 import WatchIcon from "@mui/icons-material/Watch"
 import "./Home.css"
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000"
 
 const priceMap = {
   Men: [799, 999, 1299, 1499, 1799, 1999],
@@ -51,7 +52,7 @@ const Home = () => {
   const navigate = useNavigate()
 
   useEffect(() => {
-    axios.get("http://localhost:5000/handsubmit").then((res) => {
+    axios.get(`${API_URL}/handsubmit`).then((res) => {
       setAllProducts(res.data)
       sethomepage(res.data)
     })
