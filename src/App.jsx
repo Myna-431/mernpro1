@@ -6,6 +6,7 @@ import Category from './Subfile/Category.jsx'
 import Addpro from './Subfile/Addpro.jsx'
 import Wishlist from './Subfile/Wishlist.jsx'
 import Footer from './Subfile/Footer.jsx'
+import Login from './Subfile/Login.jsx'
 const App = () => {
   return (
     <>
@@ -18,6 +19,7 @@ const App = () => {
       <Route path='/category/:categoryName' element={<Category/>}/>
       <Route path='/addpro' element={<Addpro/>}/>
       <Route path='/wishlist' element={<Wishlist/>}/>
+      <Route path='/login' element={<Login/>}/>
     </Routes>
     <Footer/>
     </BrowserRouter>

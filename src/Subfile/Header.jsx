@@ -56,7 +56,10 @@ const Header = () => {
             </button>
         </form>
         <div className='icons'>
-            <PersonIcon style={{ color: 'white', cursor: 'pointer' }} />
+            <PersonIcon
+              onClick={() => navigate('/login')}
+              style={{ color: 'white', cursor: 'pointer' }}
+            />
             <FavoriteBorderIcon
               onClick={() => navigate('/wishlist')}
               style={{ color: 'white', cursor: 'pointer' }}
