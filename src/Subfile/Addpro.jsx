@@ -1,5 +1,4 @@
-import { TextField } from '@mui/material';
-import { Button } from '@mui/material';
+import { TextField, Button, Snackbar, Alert } from '@mui/material';
 import './Addpro.css'
 import { useState } from 'react';
 import axios from 'axios';
@@ -16,14 +15,31 @@ const Addpro = () => {
     description: sessionStorage.getItem("description") || "",
     stock: sessionStorage.getItem("stock") || "",
   })
+  const [notify, setNotify] = useState({ open: false, message: "", severity: "success" })
+
   const handle = (e) => {
     setaddpro({ ...addpro, [e.target.name]: e.target.value })
     sessionStorage.setItem(e.target.name, e.target.value)
     console.log(addpro)
   }
 
-  const hansub=()=>{
-    axios.post("http://localhost:5000/handsubmit",addpro)
+  const hansub = async () => {
+    try {
+      const res = await axios.post("http://localhost:5000/handsubmit", addpro)
+      if (res.data?.success) {
+        setNotify({
+          open: true,
+          message: "The product details is stored!",
+          severity: "success",
+        })
+      }
+    } catch (err) {
+      setNotify({
+        open: true,
+        message: "Failed to store product: " + (err.response?.data?.error || err.message),
+        severity: "error",
+      })
+    }
   }
   return (
     <>
@@ -46,6 +62,20 @@ const Addpro = () => {
       <div className='btn'>
         <Button variant="contained" onClick={hansub}>Add Product</Button>
       </div>
+      <Snackbar
+        open={notify.open}
+        autoHideDuration={3000}
+        onClose={() => setNotify({ ...notify, open: false })}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setNotify({ ...notify, open: false })}
+          severity={notify.severity}
+          variant="filled"
+        >
+          {notify.message}
+        </Alert>
+      </Snackbar>
     </>
   )
 }
