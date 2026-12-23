@@ -1,0 +1,7 @@
+.textfield{
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+    margin: 4%;
+    gap: 5px;
+}
